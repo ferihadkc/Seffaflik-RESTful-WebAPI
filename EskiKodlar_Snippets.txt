@@ -1,0 +1,100 @@
+//// GET: api/seffaflik
+//[HttpGet]
+//public async Task<ActionResult<IEnumerable<SeffaflikDto>>> GetAll()
+//{
+//    return await _context.Seffaflik.ToListAsync();
+//}
+
+
+//        [HttpPost]
+//        public List<SeffaflikDto> Seffaflik(SeffaflikRequest request)
+//        {
+//            List<SeffaflikDto> response = new List<SeffaflikDto>();
+
+
+//    response.Add(
+//        new SeffaflikDto()
+//        {
+//            Multiplier = 123.4,
+//            Period = DateTime.Now,
+//            ProfilAboneGrubu = "grup dönüþ",
+
+//        }
+//    );
+//    return response;
+//}
+
+#endregion
+
+
+
+#region commend
+//// GET: api/seffaflik/5
+//[HttpGet("{id}")]
+//public async Task<ActionResult<SeffaflikDto>> GetById(int id)
+//{
+//    var item = await _context.Seffaflik.FindAsync(id);
+//    if (item == null)
+//        return NotFound();
+//    return item;
+//}
+
+//// POST: api/seffaflik
+//[HttpPost]
+//public async Task<ActionResult<SeffaflikDto>> Create(SeffaflikDto dto)
+//{
+//    _context.Seffaflik.Add(dto);
+//    await _context.SaveChangesAsync();
+
+//    // 201 Created + yeni kaydýn adresini döner
+//    return CreatedAtAction(nameof(GetById), new { id = dto.Id }, dto);
+//}
+
+//// PUT: api/seffaflik/5
+//[HttpPut("{id}")]
+//public async Task<IActionResult> Update(int id, SeffaflikDto dto)
+//{
+//    if (id != dto.Id)
+//        return BadRequest();
+
+//    _context.Entry(dto).State = EntityState.Modified;
+//    await _context.SaveChangesAsync();
+
+//    return NoContent();
+//}
+#endregion
+
+using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
+
+
+namespace WebAPIProje.Model
+{
+        //public class SeffaflikDbContext : DbContext
+        //{
+        
+        //    public DbSet<SeffaflikDto> Seffaflik { get; set; }
+
+
+
+        //    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //    {
+        //        optionsBuilder.UseSqlServer("Server=localhost;Database=Seffaflik;Trusted_Connection=True;TrustServerCertificate=True;");
+        //    }
+        //}
+
+
+
+    public class SeffaflikDbContext : DbContext
+    {
+        public SeffaflikDbContext(DbContextOptions<SeffaflikDbContext> options)
+            : base(options)  // options'ý DbContext'e gönderiyoruz
+        {
+        }
+
+        public DbSet<SeffaflikDto> Seffaflik { get; set; }
+
+        // Artýk OnConfiguring gerek yok, connection string Program.cs'den geliyor
+    }
+}
+

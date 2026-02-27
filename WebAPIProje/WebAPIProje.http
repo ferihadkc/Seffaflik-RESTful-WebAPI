@@ -1,0 +1,6 @@
+@WebAPIProje_HostAddress = http://localhost:5283
+
+GET {{WebAPIProje_HostAddress}}/sefafflik
+Accept: application/json
+
+###
